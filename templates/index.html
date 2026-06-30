@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Regularization House Price Prediction</title>
+
+    <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h1 class="text-center text-primary">
+            House Price Prediction
+        </h1>
+
+        <h4 class="text-center mb-4">
+            Regularization (Ridge • Lasso • ElasticNet)
+        </h4>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-group">
+
+                <label>Select Model</label>
+
+                <select class="form-control" name="model" required>
+
+                    <option value="">Select Model</option>
+
+                    <option value="ridge">Ridge Regression</option>
+
+                    <option value="lasso">Lasso Regression</option>
+
+                    <option value="elastic">ElasticNet Regression</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Enter Feature Value</label>
+
+                <input
+                    type="text"
+                    name="feature"
+                    class="form-control"
+                    placeholder="Enter Value"
+                    required>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-success btn-block">
+
+                Predict
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <div class="alert alert-info text-center">
+
+            <h3>
+
+                Prediction :
+
+                {{ prediction_text }}
+
+            </h3>
+
+        </div>
+
+        <hr>
+
+        <h5 class="text-center">
+
+            Project By Sai Chandrika
+
+        </h5>
+
+        <p class="text-center">
+
+            Machine Learning | Regularization Project
+
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
